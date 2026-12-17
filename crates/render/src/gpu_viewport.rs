@@ -333,7 +333,7 @@ mod tests {
     #[test]
     fn viewport_shades_the_maps_and_keeps_a_displayed_frame_unchanged() {
         let _adapter_test = crate::NATIVE_ADAPTER_TEST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let Ok(instance) = craft_gpu_device::native_instance() else { return };
+        let Ok(instance) = crate::native_gpu_instance() else { return };
         let Ok(device) = craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()) else { return };
         if !device.adapter.get_downlevel_capabilities().flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS) {
             return;
@@ -362,7 +362,7 @@ mod tests {
     #[test]
     fn viewport_finds_the_nearest_surface_where_parts_hide_each_other() {
         let _adapter_test = crate::NATIVE_ADAPTER_TEST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let Ok(instance) = craft_gpu_device::native_instance() else { return };
+        let Ok(instance) = crate::native_gpu_instance() else { return };
         let Ok(device) = craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()) else { return };
         if !device.adapter.get_downlevel_capabilities().flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS) {
             return;
@@ -393,7 +393,7 @@ mod tests {
         use materialcraft_geom::view::{HeightTechnique, SceneMaterial, View3d};
 
         let _adapter_test = crate::NATIVE_ADAPTER_TEST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let device = craft_gpu_device::native_instance().and_then(|instance| craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()));
+        let device = crate::native_gpu_instance().and_then(|instance| craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()));
         let Ok(device) = device else {
             assert!(std::env::var_os("MC_VIEWPORT_GPU_REQUIRED").is_none(), "a compute adapter is required: {device:?}");
             return;
@@ -432,7 +432,7 @@ mod tests {
     #[test]
     fn viewport_path_passes_stop_at_the_target_sample_count() {
         let _adapter_test = crate::NATIVE_ADAPTER_TEST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let device = craft_gpu_device::native_instance().and_then(|instance| craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()));
+        let device = crate::native_gpu_instance().and_then(|instance| craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()));
         let Ok(device) = device else {
             assert!(std::env::var_os("MC_VIEWPORT_GPU_REQUIRED").is_none(), "the GPU viewport test requires a native compute adapter: {device:?}");
             eprintln!("skipping GPU viewport path passes: no native adapter");
@@ -467,7 +467,7 @@ mod tests {
     #[test]
     fn switching_to_a_ray_traced_frame_releases_the_path_sums() {
         let _adapter_test = crate::NATIVE_ADAPTER_TEST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let device = craft_gpu_device::native_instance().and_then(|instance| craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()));
+        let device = crate::native_gpu_instance().and_then(|instance| craft_gpu_device::open(&instance, None, &Preference::Auto, &Request::default()));
         let Ok(device) = device else {
             assert!(std::env::var_os("MC_VIEWPORT_GPU_REQUIRED").is_none(), "the GPU viewport test requires a native compute adapter: {device:?}");
             eprintln!("skipping path-sum lifetime test: no native adapter");
